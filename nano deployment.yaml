@@ -1,0 +1,49 @@
+cd ~
+mkdir Program-10
+cd Program-10
+sudo minikube start --driver=docker --force --cpus=2 --memory=4096
+sudo minikube dashboard --url
+nano deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-deployment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:latest
+        ports:
+        - containerPort: 80
+nano service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-service
+spec:
+  selector:
+    app: nginx
+  ports:
+  - protocol: TCP
+    port: 80
+    targetPort: 80
+  type: NodePort
+sudo kubectl apply -f deployment.yaml
+sudo kubectl apply -f service.yaml
+sudo kubectl get pods
+sudo kubectl get nodes
+sudo kubectl get svc
+sudo kubectl get pods
+sudo kubectl logs <pod-name>
+ sudo kubectl describe pod <pod-name>
+ sudo minikube service nginx-service --url
+sudo kubectl delete -f deployment.yaml
+sudo kubectl delete -f service.yaml
