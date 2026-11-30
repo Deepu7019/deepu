@@ -1,13 +1,17 @@
-cd ~
+Start Minikube (Terminal 1)
+sudo minikube start --driver=docker --force --cpus=2 --memory=4096
+sudo minikube dashboard
+
+Create Deployment File (Terminal 2)
 mkdir Program-10
 cd Program-10
-sudo minikube start --driver=docker --force --cpus=2 --memory=4096
-sudo minikube dashboard --url
 nano deployment.yaml
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: nginx-deployment
+  labels:
+    app: nginx
 spec:
   replicas: 2
   selector:
@@ -23,6 +27,7 @@ spec:
         image: nginx:latest
         ports:
         - containerPort: 80
+        
 nano service.yaml
 apiVersion: v1
 kind: Service
@@ -36,14 +41,27 @@ spec:
     port: 80
     targetPort: 80
   type: NodePort
-sudo kubectl apply -f deployment.yaml
-sudo kubectl apply -f service.yaml
-sudo kubectl get pods
-sudo kubectl get nodes
-sudo kubectl get svc
-sudo kubectl get pods
-sudo kubectl logs <pod-name>
- sudo kubectl describe pod <pod-name>
- sudo minikube service nginx-service --url
-sudo kubectl delete -f deployment.yaml
-sudo kubectl delete -f service.yaml
+  
+  Apply Resources (Terminal 2)
+  kubectl apply -f deployment.yaml
+kubectl apply -f service.yaml
+
+Monitor Pods (Terminal 2)
+kubectl get pods
+kubectl get nodes
+kubectl get svc
+
+Check Pod Logs (Terminal 2)
+kubectl logs <pod-name>
+kubectl describe pod <pod-name>
+
+Access Application via Minikube (Terminal 2)
+minikube service nginx-service
+
+Open Dashboard and Monitor All Pods (Browser / Terminal 1)
+
+Delete All Pods (Terminal 2)
+kubectl delete pods --all
+kubectl delete svc --all
+kubectl delete deployments --all
+minikube stop
