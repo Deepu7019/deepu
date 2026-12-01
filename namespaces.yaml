@@ -1,6 +1,7 @@
-sudo minikube start --driver=docker --force
-mkdir Program-9
-cd Program-9
+minikube start --driver=docker
+kubectl get nodes
+mkdir -p ~/Program-9
+cd ~/Program-9
 nano namespaces.yaml
 apiVersion: v1
 kind: Namespace
@@ -11,6 +12,7 @@ apiVersion: v1
 kind: Namespace
 metadata:
   name: prod
+
   nano pods.yaml
   apiVersion: v1
 kind: Pod
@@ -26,7 +28,6 @@ spec:
     image: nginx
     ports:
     - containerPort: 80
-
 ---
 apiVersion: v1
 kind: Pod
@@ -42,7 +43,6 @@ spec:
     image: nginx
     ports:
     - containerPort: 80
-
 ---
 apiVersion: v1
 kind: Pod
@@ -58,7 +58,6 @@ spec:
     image: nginx
     ports:
     - containerPort: 80
-
 ---
 apiVersion: v1
 kind: Pod
@@ -74,11 +73,16 @@ spec:
     image: nginx
     ports:
     - containerPort: 80
-    sudo kubectl apply -f namespaces.yaml
-    sudo kubectl apply -f pods.yaml
-    sudo kubectl get pods -n dev
-    sudo kubectl get pods -n dev
-    sudo kubectl get pods -A
-    sudo kubectl get pods -n dev -l app=frontend
-    sudo kubectl get pods -n prod -l app=backend
-    sudo kubectl delete -f pods.yamlsudo kubectl delete -f namespaces.yaml
+
+    kubectl apply -f namespaces.yaml
+    kubectl get namespaces
+    kubectl apply -f pods.yaml
+    kubectl get pods -n dev
+    kubectl get pods -n prod
+    kubectl get pods
+    kubectl get pods -A
+    kubectl get pods -n dev -l app=frontend
+    kubectl get pods -n prod -l app=backend
+    kubectl get pods -A --show-labels
+    kubectl delete -f pods.yaml
+    kubectl delete -f namespaces.yaml
